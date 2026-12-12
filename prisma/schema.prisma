@@ -8,11 +8,10 @@ datasource db {
 }
 
 model User {
-  id       String  @id @default(cuid())
-  email    String  @unique
-  username String  @unique
-  password String?
-
+  id                  String    @id @default(cuid())
+  email               String    @unique
+  username            String    @unique
+  password            String?
   firstName           String
   lastName            String
   bio                 String?
@@ -20,47 +19,38 @@ model User {
   introductionTitle   String?
   introductionSummary String?
   social              Json?
-
-  articles Article[] @relation("UserArticles")
-  projects Project[] @relation("UserProjects")
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  articles            Article[] @relation("UserArticles")
+  projects            Project[] @relation("UserProjects")
 }
 
 model Article {
-  id           String  @id @default(cuid())
+  id           String   @id @default(cuid())
   title        String
-  slug         String  @unique
-  description  String?
+  slug         String   @unique
   htmlContent  String
   featureImage String?
-
-  authorId String
-  author   User   @relation("UserArticles", fields: [authorId], references: [id])
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  authorId     String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  description  String?
+  author       User     @relation("UserArticles", fields: [authorId], references: [id])
 }
 
 model Project {
-  id           String  @id @default(cuid())
+  id           String    @id @default(cuid())
   title        String
-  role         String
-  slug         String  @unique
-  description  String?
+  slug         String    @unique
   htmlContent  String
   featureImage String?
+  authorId     String
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  role         String
+  endedAt      DateTime?
+  startedAt    DateTime?
+  description  String?
   projectUrl   String?
-
-  startedAt DateTime?
-  endedAt   DateTime?
-
-  authorId String
-  author   User   @relation("UserProjects", fields: [authorId], references: [id])
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  author       User      @relation("UserProjects", fields: [authorId], references: [id])
 }
-
-
