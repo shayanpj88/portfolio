@@ -9,7 +9,7 @@ export default function Footer() {
         </div>
         <div className="flex pt-8">
           <p className=" text-sm  text-zinc-400 dark:text-zinc-500">
-            © 2025 Shayanpj. All rights reserved.
+            © 2026 Shayanpj. All rights reserved.
           </p>
         </div>
       </div>
